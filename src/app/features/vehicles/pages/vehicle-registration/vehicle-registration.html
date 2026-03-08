@@ -1,0 +1,73 @@
+<div class="form-container">
+  <h2>Registro de Vehículos - Flota Apex</h2>
+  <p>Ingresa los datos del nuevo vehículo para agregarlo al sistema.</p>
+
+  <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+
+    <div class="form-group">
+      <label for="brand">Marca del vehículo:</label>
+      <input type="text" id="brand" formControlName="brand" placeholder="Ej. Yamaha, Chevrolet">
+
+      <ng-container *ngIf="registrationForm.get('brand')?.touched">
+        <span class="error-text" *ngIf="registrationForm.get('brand')?.hasError('required')">
+          La marca es obligatoria.
+        </span>
+        <span class="error-text" *ngIf="registrationForm.get('brand')?.hasError('minlength')">
+          Debe tener al menos 3 letras.
+        </span>
+      </ng-container>
+    </div>
+
+    <div class="form-group">
+      <label for="model">Modelo:</label>
+      <input type="text" id="model" formControlName="model" placeholder="Ej. FZ 2.0, Spark GT">
+
+      <ng-container *ngIf="registrationForm.get('model')?.touched">
+        <span class="error-text" *ngIf="registrationForm.get('model')?.hasError('required')">
+          El modelo es obligatorio.
+        </span>
+      </ng-container>
+    </div>
+
+    <div class="form-group">
+      <label for="type">Tipo:</label>
+      <select id="type" formControlName="type">
+        <option value="Carro">Carro</option>
+        <option value="Moto">Moto</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="mileage">Kilometraje actual:</label>
+      <input type="number" id="mileage" formControlName="mileage" placeholder="Ej. 15000">
+
+      <ng-container *ngIf="registrationForm.get('mileage')?.touched">
+        <span class="error-text" *ngIf="registrationForm.get('mileage')?.hasError('required')">
+          El kilometraje es obligatorio.
+        </span>
+        <span class="error-text" *ngIf="registrationForm.get('mileage')?.hasError('min')">
+          No puede ser negativo.
+        </span>
+      </ng-container>
+    </div>
+
+    <div class="form-group">
+      <label for="plate">Placa (Formato Colombia):</label>
+      <input type="text" id="plate" formControlName="plate" placeholder="Ej. ABC-123 o XYZ12">
+
+      <ng-container *ngIf="registrationForm.get('plate')?.touched">
+        <span class="error-text" *ngIf="registrationForm.get('plate')?.hasError('required')">
+          La placa es obligatoria.
+        </span>
+        <span class="error-text" *ngIf="registrationForm.get('plate')?.hasError('invalidPlate')">
+          Formato inválido. Usa 3 letras seguidas de 2 o 3 caracteres.
+        </span>
+      </ng-container>
+    </div>
+
+    <button type="submit" [disabled]="registrationForm.invalid" [class.disabled-btn]="registrationForm.invalid">
+      Guardar Vehículo
+    </button>
+
+  </form>
+</div>
